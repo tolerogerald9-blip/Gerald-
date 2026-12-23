@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1f5">
+  <meta name="description" content="A little something made just for you.">
+  <title>A Little Something for You ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="A Little Something for You home">♡ little something</a>
+    <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false">
+      <span class="music-icon">♫</span><span id="music-label">Music off</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="welcome-screen" class="screen active">
+      <div class="welcome-card paper-card">
+        <div class="tiny-sticker sticker-star">✦</div>
+        <div class="tiny-sticker sticker-heart">♡</div>
+        <p class="eyebrow">A tiny corner of the internet, just for you</p>
+        <h1>Hey, <span class="script">you!</span></h1>
+        <p class="intro-copy">Someone made a little something for you.<br>It's small, sweet, and straight from the heart.</p>
+        <div class="doodle-row" aria-hidden="true"><span>♡</span><span>✿</span><span>♡</span></div>
+        <button class="primary-button" id="begin-button" type="button">Let's have a look <span>→</span></button>
+        <p class="micro-copy">made with a little extra love</p>
+      </div>
+    </section>
+
+    <section id="details-screen" class="screen" hidden>
+      <div class="form-card paper-card">
+        <p class="eyebrow">First, a few little things</p>
+        <h2>Let's get to know you <span class="inline-heart">♡</span></h2>
+        <p class="section-copy">Just three things before your surprise.</p>
+        <form id="details-form">
+          <label for="person-name">What should I call you?</label>
+          <input id="person-name" name="name" type="text" maxlength="40" placeholder="Your name" autocomplete="given-name" required>
+
+          <label for="call-sign">And your special call sign?</label>
+          <input id="call-sign" name="callSign" type="text" maxlength="40" placeholder="Your nickname" required>
+
+          <label for="favorite-color">Pick your favorite color</label>
+          <div class="color-picker-wrap">
+            <input id="favorite-color" name="favoriteColor" type="color" value="#e9a8c0" aria-label="Choose your favorite color">
+            <span id="color-value">A lovely pink</span>
+          </div>
+          <button class="primary-button full-button" type="submit">That's me! <span>♡</span></button>
+        </form>
+        <p class="privacy-note">Your answers are only used to personalize this little experience. They're not saved to a database.</p>
+      </div>
+    </section>
+
+    <section id="surprise-screen" class="screen" hidden>
+      <div class="surprise-card paper-card">
+        <p class="eyebrow">A little surprise for</p>
+        <h2 id="surprise-name">someone special</h2>
+        <p class="section-copy">Well, look who's here! <span id="surprise-call-sign"></span></p>
+        <p class="section-copy">I made something just for you.<br>Ready to open it?</p>
+        <button id="envelope-button" class="envelope-button" type="button" aria-label="Open your letter">
+          <span class="envelope-shadow"></span>
+          <span class="envelope">
+            <span class="envelope-back"></span>
+            <span class="letter-peek">A little note<br>for you ♡</span>
+            <span class="envelope-front"></span>
+            <span class="envelope-flap"></span>
+            <span class="wax-seal">♡</span>
+          </span>
+        </button>
+        <p class="tap-hint">tap the envelope to open your letter</p>
+      </div>
+    </section>
+
+    <section id="letter-screen" class="screen" hidden>
+      <article class="letter-card paper-card">
+        <div class="letter-topline"><span>♡ a note for you</span><span>✿</span></div>
+        <p class="eyebrow letter-eyebrow">To my</p>
+        <h2 class="letter-title">Mahal ko <span>♡</span></h2>
+        <div class="letter-body">
+          <p>Hi, Mahal ko!</p>
+          <p>If you're reading this, I hope you're smiling right now because this little surprise was made especially for you. Hehe! ♡</p>
+          <p>I don't really know where to begin, but I just want you to know how special you are to me. Maybe we are still in the process of getting to know each other, discovering little things about one another, and creating memories along the way, but one thing I'm certain of is that I'm genuinely happy to have you in my life.</p>
+          <p>I may not always find the perfect words to express what I feel, but I hope you know that I appreciate you more than you realize. Your presence has become something I look forward to, and even the simplest conversations with you can make an ordinary day feel a little more special.</p>
+          <p>I don't want to rush anything or make promises about things we haven't experienced yet. I just want to enjoy every little moment, get to know you more, and see where this beautiful connection takes us.</p>
+          <p>And if there's one thing I want you to remember, it's that you're someone special to me. I hope you never doubt that. You deserve kindness, happiness, genuine affection, and all the little things that make life beautiful.</p>
+          <p>So here's a little reminder from me: someone out here is smiling because of you, thinking about you, and feeling lucky to have crossed paths with you.</p>
+          <p>Take care of yourself always, okay?</p>
+          <p class="signoff">With lots of love,</p>
+          <p class="signature">Your favorite person (hopefully). ♡</p>
+          <p class="ps">P.S. If you're smiling after reading this, then mission accomplished! Hehe. I hope this little letter made your day a little brighter. Mwa! 💗</p>
+        </div>
+        <div class="letter-footer">folded with love · just for you</div>
+      </article>
+      <button id="again-button" class="text-button" type="button">Read it again ♡</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">made with ♡ and a little bit of courage</footer>
+
+  <!-- Add your licensed/royalty-free MP3 as static/audio/romantic.mp3 to enable music. -->
+  <audio id="background-music" loop preload="none">
+    <source src="{{ url_for('static', filename='audio/romantic.mp3') }}" type="audio/mpeg">
+  </audio>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
